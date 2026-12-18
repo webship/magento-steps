@@ -2,6 +2,10 @@
 
 # magento-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/magento-steps) · [GitHub](https://github.com/webship/magento-steps) · [Issues](https://github.com/webship/magento-steps/issues) · [Releases](https://github.com/webship/magento-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/magento-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Magento Open Source stores with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -146,8 +150,12 @@ Not tested: the paid edition and its features, payment gateways and carrier serv
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/magento-steps
+npm install --save-dev webship-js @webship-js/magento-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-magento`](https://webship.co/docs/webship-workspace/1.0.x/plugins/magento) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-magento#install).
 
 ## Quick start
 
@@ -364,6 +372,19 @@ When I confirm the action
 When I dismiss the confirmation
 When I wait for the page to settle
 ```
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Magento (the build makes them with its own tools).
+
+| User | Role in Magento | What they can do |
+| --- | --- | --- |
+| `admin` | admin role Administrators | Everything |
+| `sales` | admin role Sales (custom) | Orders, invoices, customers |
+| `customer` | Customer | Storefront account, orders |
+| `shopper` | Customer | Second customer |
+
+Roles as Magento documents them: https://experienceleague.adobe.com/en/docs/commerce-admin/systems/user-accounts/permissions-user-roles
 
 ## Accounts
 
