@@ -99,6 +99,12 @@ if [ ! -f composer.json ]; then
   ddev composer create-project </dev/null --repository-url="$MIRROR_URL" \
     "magento/project-community-edition:$MAGENTO_VERSION" . --no-interaction --prefer-dist --no-install
 fi
+# Magento 2.4.9 requires predis/predis ^2.0, and every 2.x release is under the
+# advisory PKSA-b567-hr8h-6y87 (a slow regex in MONITOR events, fixed only in 3.x).
+# Composer refuses packages with advisories, so the test store, which runs no Redis,
+# lets that one advisory through; any other still stops the build.
+ddev composer config </dev/null --json audit.ignore \
+  '{"PKSA-b567-hr8h-6y87": "predis 2.x: MONITOR parsing; the test store runs no Redis"}'
 if [ ! -f vendor/autoload.php ]; then
   ddev composer install </dev/null --no-interaction --prefer-dist
 fi
